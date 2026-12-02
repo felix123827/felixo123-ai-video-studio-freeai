@@ -370,6 +370,16 @@ export default function App() {
       return (
         <ModuleReadinessView
           mode={activeNav}
+          project={activeProject}
+          onUpdateScene={(sceneId, updates) => {
+            if (!activeProject) return;
+            mutateProject((prev) => ({
+              ...prev,
+              scenes: prev.scenes.map((scene) =>
+                scene.id === sceneId ? { ...scene, ...updates } : scene
+              ),
+            }));
+          }}
           onBackToStudio={() => setActiveNav(activeProject ? 'create' : 'home')}
           onOpenSettings={() => setActiveNav('settings')}
         />
