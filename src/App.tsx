@@ -183,7 +183,7 @@ export default function App() {
     });
   };
 
-  const attachMediaAssetToActiveProject = (asset: MediaAsset) => {
+  const attachMediaAssetToActiveProject = (asset: MediaAsset, sceneId?: string) => {
     if (!activeProject) return;
     if (asset.kind === 'audio') {
       const trackType = asset.category === 'voiceover' ? 'voiceover' : 'audio';
@@ -208,20 +208,21 @@ export default function App() {
     } else {
       const visualKind: 'image' | 'video' = asset.kind === 'video' ? 'video' : 'image';
       mutateProject((prev) => {
-        const firstScene = prev.scenes[0];
-        if (!firstScene) return prev;
+        const targetScene = prev.scenes.find((scene) => scene.id === sceneId) || prev.scenes[0];
+        if (!targetScene) return prev;
         return {
           ...prev,
-          scenes: prev.scenes.map((s, idx) =>
-            idx === 0
-              ? { ...s, mediaAssetId: asset.id, mediaUrl: asset.url, mediaKind: visualKind }
-              : s
+          scenes: prev.scenes.map((scene) =>
+            scene.id === targetScene.id
+              ? { ...scene, mediaAssetId: asset.id, mediaUrl: asset.url, mediaKind: visualKind, trimStartSec: 0 }
+              : scene
           ),
         };
       });
     }
     setActiveNav('create');
-    notify(`Added "${asset.originalName}" to active project`);
+    const destination = asset.kind === 'audio' ? 'the active project audio track' : `Scene ${activeProject.scenes.find((scene) => scene.id === sceneId)?.order || 1}`;
+    notify(`Added "${asset.originalName}" to ${destination}`);
   };
 
   const handleSaveSettings = async (patch: Partial<WorkspaceSettings>) => {
@@ -305,6 +306,7 @@ export default function App() {
         <MediaLibraryView
           assets={mediaAssets}
           hasActiveProject={Boolean(activeProject)}
+          scenes={activeProject?.scenes || []}
           onUpload={async (file: File, category: MediaCategory) => {
             const res = await api.uploadMedia(file, category);
             setMediaAssets((prev) => [res.asset, ...prev]);
