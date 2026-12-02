@@ -1,0 +1,6 @@
+{
+  "name": "FELIXO123 AI VIDEO STUDIO",
+  "description": "AI-powered video creation, scriptwriting, storyboard editing, voiceover studio, and MP4 rendering workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
