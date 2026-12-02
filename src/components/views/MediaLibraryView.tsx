@@ -1,18 +1,20 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Film, Image as ImageIcon, Music, Plus, Search, Trash2, Upload } from 'lucide-react';
-import type { MediaAsset, MediaCategory, MediaKind } from '../../../shared/types';
+import type { MediaAsset, MediaCategory, MediaKind, SceneItem } from '../../../shared/types';
 
 interface MediaLibraryViewProps {
   assets: MediaAsset[];
   hasActiveProject: boolean;
+  scenes: SceneItem[];
   onUpload: (file: File, category: MediaCategory) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
-  onAddToProject: (asset: MediaAsset) => void;
+  onAddToProject: (asset: MediaAsset, sceneId?: string) => void;
 }
 
 export const MediaLibraryView: React.FC<MediaLibraryViewProps> = ({
   assets,
   hasActiveProject,
+  scenes,
   onUpload,
   onDelete,
   onAddToProject,
@@ -23,6 +25,7 @@ export const MediaLibraryView: React.FC<MediaLibraryViewProps> = ({
   const [query, setQuery] = useState('');
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
+  const [selectedSceneId, setSelectedSceneId] = useState(scenes[0]?.id || '');
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -93,6 +96,29 @@ export const MediaLibraryView: React.FC<MediaLibraryViewProps> = ({
       {error && (
         <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300">
           {error}
+        </div>
+      )}
+
+      {hasActiveProject && scenes.length > 0 && (
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 p-3 rounded-lg bg-[#0e121c] border border-[#1e2536]">
+          <label htmlFor="media-target-scene" className="text-xs font-medium text-slate-300">
+            Attach visual media to:
+          </label>
+          <select
+            id="media-target-scene"
+            value={scenes.some((scene) => scene.id === selectedSceneId) ? selectedSceneId : scenes[0].id}
+            onChange={(e) => setSelectedSceneId(e.target.value)}
+            className="flex-1 bg-[#090b10] border border-[#26334d] rounded-lg px-3 py-2 text-xs text-white outline-none focus:border-blue-500"
+          >
+            {scenes.map((scene) => (
+              <option key={scene.id} value={scene.id}>
+                Scene {scene.order}: {scene.title}
+              </option>
+            ))}
+          </select>
+          <span className="text-[11px] text-slate-500">
+            Used when you add a video or image. Audio is added to its own track.
+          </span>
         </div>
       )}
 
@@ -177,10 +203,10 @@ export const MediaLibraryView: React.FC<MediaLibraryViewProps> = ({
 
                 {hasActiveProject && (
                   <button
-                    onClick={() => onAddToProject(asset)}
+                    onClick={() => onAddToProject(asset, asset.kind === 'audio' ? undefined : (scenes.some((scene) => scene.id === selectedSceneId) ? selectedSceneId : scenes[0]?.id))}
                     className="w-full flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/35 text-xs font-medium text-blue-300"
                   >
-                    <Plus className="w-3.5 h-3.5" /> Add to Active Project
+                    <Plus className="w-3.5 h-3.5" /> {asset.kind === 'audio' ? 'Add to Active Project' : 'Attach to Selected Scene'}
                   </button>
                 )}
               </div>
