@@ -27,7 +27,7 @@ export const ModuleReadinessView: React.FC<ModuleReadinessViewProps> = ({
   const [videoMethod, setVideoMethod] = useState<'text' | 'image'>('text');
   const [prompt, setPrompt] = useState('');
   const [style, setStyle] = useState('Cinematic');
-  const [aspectRatio, setAspectRatio] = useState(project?.aspectRatio ?? '16:9');
+  const [aspectRatio, setAspectRatio] = useState<VideoProject['aspectRatio']>(project?.aspectRatio ?? '16:9');
   const [duration, setDuration] = useState('5s');
   const [notice, setNotice] = useState('');
 
@@ -155,7 +155,7 @@ export const ModuleReadinessView: React.FC<ModuleReadinessViewProps> = ({
           </div>
           <div>
             <label className="block text-slate-400 mb-1">Aspect Ratio</label>
-            <select value={aspectRatio} onChange={(event) => setAspectRatio(event.target.value)} className="w-full bg-[#090c13] border border-[#242c42] rounded-lg px-3 py-2 text-white">
+            <select value={aspectRatio} onChange={(event) => setAspectRatio(event.target.value as VideoProject['aspectRatio'])} className="w-full bg-[#090c13] border border-[#242c42] rounded-lg px-3 py-2 text-white">
               <option value="16:9">16:9 Landscape</option><option value="9:16">9:16 Portrait</option><option value="1:1">1:1 Square</option>
             </select>
           </div>
