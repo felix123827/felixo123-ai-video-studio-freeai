@@ -24,6 +24,7 @@ import { BrandKitView } from './components/views/BrandKitView';
 import { SettingsView } from './components/views/SettingsView';
 import { HelpCentreView } from './components/views/HelpCentreView';
 import { ModuleReadinessView } from './components/views/ModuleReadinessView';
+import { AIProvidersView } from './components/views/AIProvidersView';
 import { NewProjectModal } from './components/modals/NewProjectModal';
 import { ExportModal } from './components/modals/ExportModal';
 
@@ -359,6 +360,10 @@ export default function App() {
 
     if (activeNav === 'help') {
       return <HelpCentreView />;
+    }
+
+    if (activeNav === 'ai-providers') {
+      return <AIProvidersView />;
     }
 
     if (activeNav === 'ai-video' || activeNav === 'ai-image') {
