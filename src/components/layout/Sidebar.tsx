@@ -1,3 +1,4 @@
+
 import React from 'react';
 import {
   Clapperboard,
@@ -8,6 +9,7 @@ import {
   LayoutTemplate,
   Library,
   Mic,
+  Network,
   Palette,
   PanelLeftClose,
   PanelLeftOpen,
@@ -37,6 +39,7 @@ const NAV_ITEMS: Array<{
   { id: 'ai-video', label: 'AI Video Generator', icon: Sparkles },
   { id: 'ai-image', label: 'AI Image Generator', icon: ImagePlus },
   { id: 'ai-voice', label: 'AI Voice Studio', icon: Mic },
+  { id: 'ai-providers', label: 'AI Providers', icon: Network },
   { id: 'templates', label: 'Templates', icon: LayoutTemplate },
   { id: 'media', label: 'Media Library', icon: Library },
   { id: 'brand-kit', label: 'Brand Kit', icon: Palette },
