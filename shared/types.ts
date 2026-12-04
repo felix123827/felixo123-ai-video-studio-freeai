@@ -195,7 +195,7 @@ export interface SystemHealth {
 }
 
 export interface ExportRequest {
-  resolution: '720p' | '1080p' | '4k';
+  resolution: '360p' | '480p' | '720p' | '1080p' | '4k';
   aspectRatio?: AspectRatio;
   customWidth?: number;
   customHeight?: number;
