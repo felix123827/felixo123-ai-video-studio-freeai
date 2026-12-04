@@ -178,8 +178,20 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                 Burn subtitles into final MP4 and generate downloadable .SRT file
               </label>
 
+              {project.clips.some((clip) =>
+                (clip.trackType === 'audio' || clip.trackType === 'voiceover') && Boolean(clip.mediaAssetId)
+              ) ? (
+                <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-[11px] leading-relaxed text-emerald-200">
+                  Audio track detected. Your attached voiceover/music will be included in the MP4.
+                </div>
+              ) : (
+                <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-[11px] leading-relaxed text-amber-200">
+                  No separate voiceover or music track is attached. Scene narration is text only and will not be spoken automatically. Open AI Voice &amp; Narration Studio, generate a voiceover, then attach it to this project's timeline before exporting.
+                </div>
+              )}
+
               <p className="text-[11px] text-slate-400 leading-relaxed">
-                Renders a genuine H.264 MP4 + AAC audio file via FFmpeg using your project scenes, attached videos/images, voiceover/music tracks, text overlays, and subtitles.
+                Renders a genuine H.264 MP4 + AAC audio file via FFmpeg using attached video audio, voiceover/music timeline tracks, text overlays, and subtitles.
               </p>
 
               <div className="flex justify-end gap-2 pt-2">
