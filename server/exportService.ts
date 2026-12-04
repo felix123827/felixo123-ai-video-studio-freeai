@@ -39,7 +39,11 @@ function resolveTargetDimensions(
   customW?: number,
   customH?: number
 ): { width: number; height: number } {
-  const shortSide = resolution === '4k' ? 2160 : resolution === '1080p' ? 1080 : 720;
+  const shortSide =
+    resolution === '4k' ? 2160 :
+    resolution === '1080p' ? 1080 :
+    resolution === '720p' ? 720 :
+    resolution === '480p' ? 480 : 360;
   const makeEven = (n: number) => Math.max(320, Math.round(n / 2) * 2);
 
   if (aspectRatio === '9:16') {
