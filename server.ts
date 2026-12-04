@@ -327,7 +327,7 @@ async function startServer() {
 
   // --- VIDEO EXPORT (FFMPEG) ---
   const exportSchema = z.object({
-    resolution: z.enum(['720p', '1080p', '4k']).default('1080p'),
+    resolution: z.enum(['360p', '480p', '720p', '1080p', '4k']).default('1080p'),
     aspectRatio: z.enum(['16:9', '9:16', '1:1', 'custom']).optional(),
     customWidth: z.number().int().min(320).max(3840).optional(),
     customHeight: z.number().int().min(320).max(3840).optional(),
