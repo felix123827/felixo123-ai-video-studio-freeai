@@ -106,6 +106,8 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                     onChange={(e) => setResolution(e.target.value as ExportRequest['resolution'])}
                     className="w-full bg-[#090c13] border border-[#242c42] rounded-lg px-3 py-2 text-white outline-none"
                   >
+                    <option value="360p">360p Low (fastest)</option>
+                    <option value="480p">480p Standard (lighter export)</option>
                     <option value="720p">720p HD</option>
                     <option value="1080p">1080p Full HD</option>
                     <option value="4k">4K UHD</option>
